@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<title>Education Galleria Borghese</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Stile ripreso dal sito attuale galleriaborghese.cultura.gov.it (rilevato l'1/12/2026):
+   testo #1d1d1b, magenta #cb0057, rosa chiaro #f5cedd, rosa medio #df6e9b; font gill-sans-nova (Adobe Fonts, kit spf3yrn legato al dominio del museo: qui si usa la stessa famiglia, con Gill Sans di sistema e Arial come sul sito);
+   bottoni .btn: maiuscolo, angoli vivi, padding 8px 24px, bordo 2px. btn-one pieno magenta, btn-two rosa chiaro, btn-three nero, btn-four bordo magenta.
+   Box di sezione come i .box-buttons del sito: foto scurita, titolo bianco centrato, bottone nero maiuscolo. */
+:root{
+  --bg:#ffffff; --fg:#1d1d1b; --muted:#5f5b5c; --line:#e6e1e3; --tint:#fbf1f5;
+  --mg:#cb0057; --mg-ink:#ffffff; --mg-light:#f5cedd; --mg-mid:#df6e9b; --black:#000000;
+  --note:#fff6c9; --note-fg:#3b3200;
+  --f:"gill-sans-nova","Gill Sans Nova","Gill Sans","Gill Sans MT",Arial,sans-serif;
+  --wrap:1200px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#151314; --fg:#f2eeef; --muted:#b5adb0; --line:#3a3336; --tint:#22191d;
+  --mg:#ff4d93; --mg-ink:#1a0009; --mg-light:#4a1a2e; --mg-mid:#b84a77; --black:#000000;
+  --note:#3a3210; --note-fg:#f6ebb5; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#151314; --fg:#f2eeef; --muted:#b5adb0; --line:#3a3336; --tint:#22191d;
+  --mg:#ff4d93; --mg-ink:#1a0009; --mg-light:#4a1a2e; --mg-mid:#b84a77; --black:#000000;
+  --note:#3a3210; --note-fg:#f6ebb5; color-scheme:dark }
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:24px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f);font-size:16px;line-height:1.5}
+b,strong{font-weight:600}
+a{color:inherit}
+img{max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--mg);outline-offset:2px}
+h1,h2,h3,h4{font-weight:400;margin:0;line-height:1.2;text-wrap:balance}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.protobar{background:var(--note);color:var(--note-fg);font-size:.8125rem}
+.protobar .wrap{padding-block:6px;display:flex;gap:8px 16px;flex-wrap:wrap}
+
+/* testata come il sito */
+.site-head{background:var(--bg);border-bottom:1px solid var(--line)}
+.head-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-block:14px 10px;gap:12px}
+.head-top .acc-v{font-size:.875rem}
+.logo{justify-self:center;text-align:center;text-decoration:none;font-family:var(--f);font-weight:600;text-transform:uppercase;font-size:1.35rem;letter-spacing:.08em;line-height:1;white-space:nowrap}
+.lang{justify-self:end;font-size:.9375rem}
+.lang b{font-weight:600}
+.head-nav{display:flex;justify-content:space-between;align-items:stretch;gap:12px}
+.mainnav{overflow-x:auto;scrollbar-width:none}
+.mainnav ul{list-style:none;margin:0;padding:0;display:flex;white-space:nowrap}
+.mainnav a{display:block;padding:10px 12px;text-decoration:none;text-transform:uppercase;font-size:.9375rem}
+.mainnav li:first-child a{padding-left:0}
+.mainnav a[aria-current]{color:var(--mg)}
+.head-btns{display:flex}
+.head-btns a{display:flex;align-items:center;padding:0 12px;text-transform:uppercase;text-decoration:none;font-size:.9375rem}
+.head-btns .m{background:var(--mg-light);color:var(--mg)}
+.head-btns .s{background:var(--mg-mid);color:#fff}
+.head-btns .a{background:var(--mg);color:#fff}
+.burger{display:none}
+@media (max-width:899px){
+  .protobar span{display:none}
+  .head-top{grid-template-columns:44px 1fr 44px;padding-block:10px;gap:8px}
+  .head-top .acc-v{display:none}
+  .logo{font-size:1.05rem;letter-spacing:.06em}
+  .lang{font-size:.8125rem;text-align:right}
+  .lang .en{display:none}
+  .burger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-10px;background:none;border:0;cursor:pointer;padding:0}
+  .burger span,.burger span::before,.burger span::after{display:block;width:22px;height:2px;background:var(--fg);position:relative;transition:transform .2s}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0}
+  .burger span::before{top:-7px}.burger span::after{top:7px}
+  .burger[aria-expanded="true"] span{background:transparent}
+  .burger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+  .burger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+  .head-nav{display:block;margin-inline:-16px}
+  .mainnav{display:none;border-top:1px solid var(--line)}
+  .mainnav.open{display:block}
+  .mainnav ul{flex-direction:column}
+  .mainnav li a,.mainnav li:first-child a{padding:12px 16px;border-bottom:1px solid var(--line)}
+  .head-btns{display:grid;grid-template-columns:repeat(3,1fr)}
+  .head-btns a{justify-content:center;padding:10px 4px;font-size:.8125rem}
+  .crumbs{padding-top:16px;font-size:.875rem}
+  .ptitle{padding:10px 0 18px}
+  .ptitle h1{font-size:2rem}
+  .sec{padding-block:22px}
+  .sec>h2,.h-sec{font-size:1.375rem;margin-bottom:12px}
+  details.acc summary b{font-size:1.125rem}
+  details.acc summary{padding:14px 0}
+  .box{aspect-ratio:16/10}
+  .box h2{font-size:1.375rem}
+  .hero .vnote{right:72px;font-size:.6875rem}
+  .btn{white-space:normal}
+  .info{padding:16px}
+  .info dl div{grid-template-columns:1fr;gap:0}
+  .cols .ph[style*="3/4"]{max-width:130px!important}
+  .serie-head>.ph{display:none}
+  .eps{grid-template-columns:1fr;gap:14px}
+  .ep{grid-template-columns:132px minmax(0,1fr);gap:2px 12px}
+  .ep>a{grid-row:1/span 3}
+  .ep h4{margin-top:0;font-size:1rem}
+  .ep p{font-size:.875rem}
+  .ep .play{width:34px;height:34px;font-size:.8rem}
+  .gallery{grid-template-columns:repeat(3,1fr);gap:4px}
+  .toc{gap:4px 18px}
+  .contact{padding-block:24px}
+}
+
+/* bottoni del sito */
+.btn{display:inline-block;text-decoration:none;text-align:center;text-transform:uppercase;font-size:1rem;line-height:1.5;padding:8px 24px;min-height:32px;border:2px solid transparent;border-radius:0;cursor:pointer;background:transparent;font-weight:400}
+.btn:hover{opacity:.75}
+.btn-one{background:var(--mg);color:var(--mg-ink)}
+.btn-two{background:var(--mg-light);color:var(--mg)}
+.btn-three{background:var(--black);color:#fff}
+.btn-four{border-color:var(--mg);color:var(--mg)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.lnk{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.lnk:hover{color:var(--mg)}
+
+/* intestazione pagina */
+.band{height:clamp(120px,18vw,200px);background:#2a2326 center/cover no-repeat}
+.hero{position:relative;background:#111}
+.hero img{display:block;width:100%;height:clamp(220px,40vw,480px);object-fit:cover}
+.hero .vnote{position:absolute;left:16px;bottom:14px;background:rgba(0,0,0,.6);color:#fff;font-size:.75rem;padding:4px 10px}
+.hero .pause{position:absolute;right:16px;bottom:12px;width:40px;height:40px;border:2px solid #fff;background:rgba(0,0,0,.4);color:#fff;cursor:pointer}
+.crumbs{padding-top:22px;font-size:.9375rem}
+.crumbs a{text-decoration:none}
+.crumbs i{font-style:normal;color:#999;padding:0 8px;font-size:.75rem}
+.ptitle{padding:18px 0 26px}
+.ptitle h1{font-size:2.25rem}
+.ptitle p{margin:6px 0 0}
+
+/* sezioni */
+.sec{padding-block:26px;border-top:1px solid var(--line)}
+.sec>h2,.h-sec{font-size:1.5rem;text-transform:uppercase;margin-bottom:16px}
+.cols{display:grid;gap:28px;align-items:start}
+@media (min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
+.txt{display:grid;gap:14px;max-width:72ch;align-content:start}
+.txt p{margin:0;text-align:left}
+.txt ul,.txt ol{margin:0;padding-left:18px;display:grid;gap:4px}
+.txt h3{font-size:1.125rem;font-weight:400;text-transform:uppercase;letter-spacing:.03em;margin-top:8px}
+.toc{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}
+.toc a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.toc a:hover{color:var(--mg)}
+.info{background:var(--tint);padding:20px;display:grid;gap:12px;align-content:start}
+.info dl{margin:0;display:grid;gap:8px}
+.info dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px}
+.info dt{font-weight:600}
+.info dd{margin:0}
+.soon{font-style:italic;color:var(--muted)}
+
+/* box di sezione (stile .box-buttons del sito) */
+.boxes{display:grid;gap:4px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.box{position:relative;display:block;aspect-ratio:4/3;background:#000;color:#fff;text-decoration:none;overflow:hidden}
+.box .ph{position:absolute;inset:0;opacity:.6}
+.box .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
+.box h2{color:#fff;font-size:1.5rem;line-height:1.2}
+.box .btn{background:#000;color:#fff;border:0}
+.box.off .btn{background:transparent;border:2px solid #fff}
+.box .kind{position:absolute;right:8px;bottom:8px;font-size:.6875rem;text-transform:uppercase;letter-spacing:.08em;background:rgba(255,255,255,.85);color:#222;padding:2px 6px}
+.box:hover .ph{opacity:.5}
+
+.ph{position:relative;overflow:hidden;background:var(--tint)}
+.ph:not(:has(img))::after{content:"";position:absolute;inset:0;border:1px solid var(--line)}
+.box .ph{background:#4a3f43}
+.box .ph::after{display:none}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+[style*="aspect-ratio"]>.ph{height:100%}
+.ph .ph-note{position:absolute;left:8px;top:8px;z-index:1;font-size:.6875rem;background:rgba(0,0,0,.65);color:#fff;padding:2px 8px}
+.ph:not(:has(img)) .ph-note{inset:0;display:flex;align-items:center;justify-content:center;text-align:center;background:none;color:var(--muted);font-size:.8125rem;padding:12px}
+.box .ph .ph-note{display:none}
+
+/* in evidenza */
+.feat{display:grid;background:var(--tint)}
+@media (min-width:900px){.feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.feat .ph{min-height:240px}
+.feat .body{padding:24px;display:grid;gap:12px;align-content:center;justify-items:start}
+.feat h3{font-size:1.5rem}
+.feat .k{font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mg)}
+
+/* accordion */
+details.acc{border-bottom:1px solid var(--line)}
+details.acc:first-of-type{border-top:1px solid var(--line)}
+details.acc summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 0}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";grid-row:1/span 2;grid-column:2;font-size:1.75rem;color:var(--mg);line-height:1}
+details.acc[open] summary::after{content:"−"}
+details.acc summary b{font-weight:400;font-size:1.25rem}
+details.acc summary small{color:var(--muted);font-size:.9375rem}
+details.acc .inner{padding:0 0 22px;display:grid;gap:16px}
+.pgrid{display:grid;gap:22px}
+@media (min-width:900px){.pgrid{grid-template-columns:320px minmax(0,1fr)}}
+.pgrid .ph{aspect-ratio:4/3}
+
+/* elenchi file */
+.files,.txt .files{list-style:none;margin:0;padding:0;display:block}
+.files li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.files li span:last-child{font-size:.8125rem;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+.files a{text-decoration:none}
+.files a:hover{color:var(--mg);text-decoration:underline;text-underline-offset:3px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px}
+.stats div{display:grid}
+.stats b{font-size:1.75rem;font-weight:300;color:var(--mg)}
+.stats span{font-size:.875rem;color:var(--muted)}
+.gal{display:flex;flex-wrap:wrap;gap:6px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:4px 0 8px}
+.gallery button{all:unset;cursor:zoom-in;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--tint)}
+.gallery button:focus-visible{outline:2px solid var(--mg);outline-offset:2px}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.gallery button:hover img{transform:scale(1.04)}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:48px 56px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb button{all:unset;cursor:pointer;position:absolute;color:#fff;font:600 1.6rem/1 var(--f);padding:12px}
+.lb .x{top:8px;right:12px}.lb .pv{left:6px;top:50%;transform:translateY(-50%)}.lb .nx{right:6px;top:50%;transform:translateY(-50%)}
+.lb .ct{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-size:.875rem}
+@media (max-width:599px){.lb{padding:48px 8px}}
+.gal .ph{width:88px;height:66px;flex:none}
+.matg{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
+
+/* episodi */
+.eps{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.ep{display:grid;gap:6px;align-content:start}
+.ep .ph{aspect-ratio:16/9}
+.ep h4{font-size:1.0625rem;font-weight:400;line-height:1.3;margin-top:4px}
+.ep p{margin:0;font-size:.9375rem;line-height:1.45;color:var(--muted)}
+.ep .play{position:absolute;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1rem;z-index:2}
+.ep a:hover .play{background:var(--mg)}
+.serie-head{display:grid;gap:16px}
+@media (min-width:900px){.serie-head{grid-template-columns:280px minmax(0,1fr)}}
+.serie-head .ph{aspect-ratio:16/9}
+
+/* contatti e newsletter */
+.contact{display:grid;gap:24px;padding-block:30px;border-top:1px solid var(--line)}
+@media (min-width:900px){.contact{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
+.contact h2{font-size:1.5rem;margin-bottom:10px}
+.contact p{margin:0 0 10px}
+.nl{display:grid;gap:10px}
+.nl input{font:inherit;padding:8px 10px;border:1px solid #bbb;background:var(--bg);color:var(--fg);width:100%;border-radius:0}
+.nl .row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.nl label{font-size:.875rem}
+
+/* note per lo sviluppo */
+.devnotes{background:var(--note);color:var(--note-fg);margin-block:24px 48px}
+.devnotes summary{cursor:pointer;padding:14px 18px;font-weight:700}
+.devnotes .inner{padding:0 18px 18px;display:grid;gap:12px;font-size:.9375rem}
+.devnotes h4{margin:6px 0 0;font-size:.8125rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.devnotes ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.devnotes code{font-family:ui-monospace,Menlo,monospace;font-size:.85em}
+
+.site-foot{background:#1d1d1b;color:#eee}
+.site-foot .wrap{padding-block:32px;display:grid;gap:6px;font-size:.875rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<div class="protobar"><div class="wrap"><b>Prototipo · Dinamica Studio</b><span>Struttura semplificata e stile del sito attuale. Testi dal documento del 24/11 e dall'Offerta Formativa 2026/2027.</span></div></div>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="head-top">
+      <span class="acc-v">Versione accessibile</span>
+      <button class="burger" aria-expanded="false" aria-controls="mnav" aria-label="Apri il menu"><span></span></button>
+      <a class="logo" href="#education">GALLERIA BORGHESE</a>
+      <span class="lang"><b>ITA</b><span class="en"> / ENG</span></span>
+    </div>
+    <div class="head-nav">
+      <nav class="mainnav" id="mnav" aria-label="Menu principale"><ul>
+        <li><a href="#education" aria-current="page">Visita</a></li><li><a href="#education">Mostre</a></li><li><a href="#education">Museo</a></li><li><a href="#education">La collezione</a></li><li><a href="#education">Info</a></li><li><a href="#education">Media</a></li><li><a href="#education">Ricerca</a></li>
+      </ul></nav>
+      <div class="head-btns"><a class="m" href="#education">Membership</a><a class="s" href="#education">Sostienici</a><a class="a" href="#education">Acquista</a></div>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<div class="wrap">
+    <details class="devnotes">
+    <summary>Note per lo sviluppo</summary>
+    <div class="inner">
+      <h4>Struttura semplificata (1/12)</h4>
+      <ul>
+        <li>Due soli livelli: la pagina Education e cinque pagine di destinazione (Scuola, Famiglie, Progetti speciali, Formazione e tirocini, Materiali utili). Niente terzo livello: schede progetto, episodi e annualità d'archivio si aprono dentro la pagina, in fisarmonica.</li>
+        <li>I sette box chiesti dal cliente restano. Formazione e Tirocini portano alla stessa pagina, ciascuno alla sua sezione. Borghese Kids non è cliccabile finché la pagina non esiste.</li>
+        <li>Ogni pagina ha lo stesso schema del sito: immagine di testata, briciole di pane, titolo e sottotitolo, un breve indice "in questa pagina", sezioni con titolo maiuscolo.</li>
+        <li>Tolti dal prototipo precedente: sottomenu a pillole, filtri a chip, carosello In evidenza, pagine scheda progetto e pagine serie video.</li>
+        <li>Bottoni con le classi del sito: <code>btn-one</code> (magenta pieno) per l'azione principale (Prenota una visita, Scarica l'offerta formativa, Guarda gli episodi), <code>btn-four</code> (bordo magenta) per le azioni secondarie, bottone nero sui box come nei <code>.box-buttons</code> del sito. Angoli vivi, maiuscolo.</li>
+        <li>Indirizzi senza prefisso <code>_edu</code>: <code>/visita/education/</code> e poi <code>/scuola/</code>, <code>/famiglie/</code>, <code>/progetti-speciali/</code>, <code>/formazione-e-tirocini/</code>, <code>/materiali-utili/</code>.</li>
+        <li>In evidenza: un solo contenuto alla volta, con data di fine; senza contenuti attivi la sezione si nasconde.</li>
+      </ul>
+      <h4>Decisioni dal documento del 24/11 (commenti di M.G. Sarti e G. Bandini)</h4>
+      <ul>
+        <li>Video header: montaggio dalle riprese con Istituto Don Bosco e Istituto Nobile, senza testo e senza audio. Approvato.</li>
+        <li>Piano delle attività educative: solo il link al PDF, senza immagine con testo. Approvato.</li>
+        <li>Immagine del box Scuola: approvata. Famiglie: da cercare tra le foto liberate. Stile dei box: deciso, misto. Foto orizzontali senza testo per Scuola, Famiglie, Progetti speciali, Formazione, Tirocini; illustrazione per Materiali utili (copertina della guida) e Borghese Kids. L'etichetta Foto/Illustrazione sui box serve solo al prototipo.</li>
+        <li>Formazione docenti: in Scuola una sintesi con link alla pagina Formazione, che resta quella completa. Approvato.</li>
+        <li>Mappa della Città Educante: la frase diventa "I progetti in corso:". Restano Il museo a scuola, Museo in posa, Progettiamo una mostra; Bernini e il teatro va in archivio 2025/2026; nuovi: Storie di ieri per il museo di domani e Tra museo e natura.</li>
+        <li>Archivio annuale: PDF della Mappa più un PDF con dati, immagini e materiali. Il diario di bordo (studenti, classi, scuole, progetti) arriva dal Servizio Educativo.</li>
+        <li>Foto a bassa risoluzione dei laboratori: da tenere per documentazione, in formato ridotto (qui come miniature).</li>
+        <li>Guida per famiglie in tedesco: inserita. File rinominati per le cartelle danza e giardini; foto HD aggiunte nella cartella "Foto Dinamica".</li>
+        <li>Per una Fantastica Galleria Borghese: il video promo resta come introduzione del progetto; il link del filmato va sostituito con il video completo "GAB DEF 2026".</li>
+      </ul>
+      <h4>Link non accessibili</h4>
+      <ul>
+        <li>Questi file sul OneDrive di Maria Giovanna Sarti danno "Non è possibile accedere a questo documento" a chi non ha l'accesso: Piano delle Attività Educative 2026, le quattro Mappe della Città Educante (2022/23, 2023/24, 2024/25, 2025/26) e il video promo di Per una Fantastica Galleria Borghese. Vanno ricondivisi come "Chiunque abbia il link" oppure caricati sul sito. Le offerte formative, le Interviste a Bernini, Art Analysis e GAB DEF 2026 si aprono.</li>
+      </ul>
+      <h4>Foto</h4>
+      <ul>
+        <li>Dalla cartella Drive dello shooting Don Bosco / Istituto Nobile (liberatorie firmate): 1896 (Scuola, visita), 1225 (Mappa della Città Educante), 1660 (percorso mosaico), 2442 (Caravaggio), 2108 (L'antico), 1478 (box Formazione, provvisoria), 2332 (box Tirocini, provvisoria). Rinominate con nomi descrittivi.</li>
+        <li>Mancano perché sono sul OneDrive personale del Servizio Educativo, che da qui non si può scaricare: _STC8671 (Formazione), IMG_8826 (Tirocini), IMG_9688 (Progettiamo una mostra), copertina della guida, altre foto da cellulare dell'archivio (A inventar le storie, Art Analysis, Bernini).</li>
+        <li>Dalla cartella Drive "MATERIALI FOTOGRAFICI" (1/12): Danza 06 come foto del percorso Museo in posa; galleria interna al percorso con Danza 06, 07, 03, 01, 13 e DSC09884. Gallerie nell'archivio: Autoritratti 2022/23 (6 foto, disegni ruotati dritti), Enea Anchise e Ascanio 2023/24 (6), Laboratorio mosaico 2023/24 (5). Clic su una foto per vederla grande. Esclusa la WA0010 perché mostra il nome di una bambina.</li>
+        <li>Le altre foto delle cartelle (Danza 05, 11, 12, 14 e le restanti dei laboratori) si possono aggiungere allo stesso modo.</li>
+        <li>Da fornire o scegliere: foto Famiglie (dalle foto liberate), illustrazione Borghese Kids, copertine delle due serie video.</li>
+        <li>DSC00279 (Bernini e il teatro, archivio) è in Drive ma supera i 10 MB e non si scarica dal connettore: va esportata ridotta.</li>
+        <li>I fotogrammi degli episodi vengono da YouTube in automatico sul sito.</li>
+      </ul>
+      <h4>Richieste del cliente: dove sono nel prototipo</h4>
+      <ul>
+        <li>✓ Video header senza testo né audio, dalle riprese Don Bosco / Nobile: spazio pronto con pulsante pausa, montaggio da fare.</li>
+        <li>✓ In evidenza: spazio predisposto, i contenuti si decidono insieme come richiesto.</li>
+        <li>✓ Testo "Educazione" e Piano annuale con solo il link al PDF.</li>
+        <li>✓ Sette box con immagine e titolo cliccabile, nei titoli del documento; stile misto foto/illustrazioni; immagini orizzontali e senza testo, nomi file descrittivi.</li>
+        <li>✓ Scuola: visita con i dati Aion e link alla pagina Gruppi; offerta 2026/2027; formazione docenti in sintesi con link; Mappa con "I progetti in corso", Bernini in archivio, i due nuovi progetti; foto 1896 e 1225 indicate.</li>
+        <li>✓ CTA "Prenota una visita" richiesta da Giulia Bandini (commento 24, "d'accordo" di Sarti): apre una email a ga-bor.servizioeducativo@cultura.gov.it con il nome del percorso nell'oggetto.</li>
+        <li>✓ CTA standard: Prenota una visita, Scarica l'offerta formativa, Contatta il Servizio Educativo, Scopri i materiali, Consulta l'archivio, Guarda gli episodi.</li>
+        <li>✓ Archivio per anno: PDF della Mappa più un PDF con dati, immagini e materiali; le foto dei laboratori scattate col cellulare restano come documentazione, in miniature per gruppo di materiali (2022/23–2025/26). Bernini e il teatro è nell'archivio 2025/2026 con la sua scheda.</li>
+        <li>✓ Famiglie: guida integrata nel testo, cinque lingue con il tedesco, Da leggere e Da vedere; la copertina di ogni serie apre tutti gli episodi nella pagina stessa invece che in una sottopagina, per non aggiungere livelli.</li>
+        <li>✓ Progetti speciali: video promo come introduzione, filmato completo GAB DEF 2026 nei materiali, testi completi del documento.</li>
+        <li>✓ Formazione / Educazione permanente, Tirocini e orientamento, Materiali utili, Borghese Kids: predisposte con i blocchi del documento.</li>
+        <li>○ Aperti: foto Famiglie (dalle foto liberate), biografia di Luisa Mattia, Manuale 1, diari di bordo, testi Formazione e Tirocini.</li>
+      </ul>
+      <h4>Da verificare</h4>
+      <ul>
+        <li>Prenotazione gruppi: il concessionario è cambiato. La pagina Gruppi del sito (letta l'1/12) indica Ufficio Gruppi 0382083649 e prenotazioniborghese@consorzioaion.net, con diritti di prenotazione a 1 € e auricolare a 1,50 €. La pagina Scuola sullo staging riporta ancora 06.32810, info@tosc.it, 2 € e 1 €: va aggiornata, meglio con una sintesi e il link alla pagina Gruppi.</li>
+        <li>L'Offerta Formativa 2026/2027 dice che le prenotazioni aprono "dal 2 Settembre 2025": probabilmente 2026.</li>
+        <li>Museo in posa: il documento dice infanzia e primaria, l'Offerta 26/27 "consigliato per la Scuola dell'Infanzia". Progettiamo una mostra: 20 ore nel documento, 10 ore (cinque incontri da 2h) nell'Offerta. Qui vale l'Offerta.</li>
+        <li>Serie video: i link YouTube sono quelli della pagina live attuale, abbinati agli episodi nell'ordine in cui compaiono. "Che stupore, tutto cambia!" è sul sito ma non nel documento. La pagina live ha anche "Scusa, hai visto un drago?" (6 episodi su Facebook), Facciamo che ero… Paolina e David, Incantati alla Borghese: da decidere se migrarli.</li>
+        <li>Il titolo "Tra museo e natura" nell'Offerta riporta "i Giardini Segreti e i parco": corretto in "il parco".</li>
+        <li>I PDF puntano oggi al OneDrive personale del Servizio Educativo: sul sito vanno caricati nella libreria media, con formato e peso indicati.</li>
+      </ul>
+      <h4>Materiali mancanti</h4>
+      <ul>
+        <li>Video header montato; immagini orizzontali per Famiglie, Formazione, Tirocini, Materiali, Borghese Kids e per le schede progetto senza foto.</li>
+        <li>Testi di Formazione, Tirocini e orientamento, Risorse per docenti, Consigli di lettura, Borghese Kids; biografia di Luisa Mattia; PDF del Manuale 1; diari di bordo e dati delle annualità.</li>
+      </ul>
+    </div>
+  </details>
+
+</div>
+
+<footer class="site-foot"><div class="wrap"><b>GALLERIA BORGHESE</b><span>Piazzale Scipione Borghese 5, 00197 Roma</span></div></footer>
+
+<script>
+(function(){
+"use strict";
+const SP="https://beniculturaliit-my.sharepoint.com/";
+const SITE="https://galleriaborghese.cultura.gov.it/";
+const MAIL="ga-bor.servizioeducativo@cultura.gov.it";
+const L={
+  offerta2627:SP+":b:/g/personal/mariagiovanna_sarti_cultura_gov_it/IQCV6X4sSOUAT786USlq9DiGAR8pssyuDl_hEFoRbCXPu9M?e=INa17Q",
+  offerta2526:SP+":b:/g/personal/mariagiovanna_sarti_cultura_gov_it/IQDObcgaiRPPTKZ4d7HRvMraAZ2o29SHH1NvuAYQu8Dr_S0?e=HNC1zn",
+  offerta2425:SP+":b:/g/personal/mariagiovanna_sarti_cultura_gov_it/IQDbLZHVVbTUS4NZwUBGPfRLASgoLXmKiZrMaOFFikyUr-M?e=LnQTGX",
+  piano2026:SP+":b:/g/personal/mariagiovanna_sarti_cultura_gov_it/IQAyYyHJ_zg5TaFFp_NVDxLXAVUjdn-VCTG7Ow2LGJvqe3E?e=cM3bLx",
+  mappaSito:"https://mappacittaeducante.roma.it/mappa-citta-educante/",
+  mappa2526:SP+":b:/g/personal/mariagiovanna_sarti_cultura_gov_it/IQAP5VYJjLLHSJgr-XbwgEq5AQzzLD_pWJjVgr_td2NuTRQ?e=tx6LR1",
+  mappa2425:SP+":b:/g/personal/mariagiovanna_sarti_cultura_gov_it/IQA4UE5W1T7RQokA7VH5WV0EAbvLcmpt08W1dFzMPa6BMJg?e=QtxcMR",
+  mappa2324:SP+":b:/g/personal/mariagiovanna_sarti_cultura_gov_it/IQDH_f77DQVCQamSfxW3F7ueAfPrQ-W7RHEzbGIQgcscj1U?e=N17OJQ",
+  mappa2223:SP+":b:/g/personal/mariagiovanna_sarti_cultura_gov_it/IQBeFQnx3gHWTJXAOzbT3SLXAeDlbONzkvnd1hMNf4tgKc8?e=cyVBhV",
+  gabdef:SP+":v:/g/personal/ga-bor_servizioeducativo_cultura_gov_it/IQBTQ8W9PQ-pQ4noJyjqrTkBAacBwOZtl0HO2BWp5UturLU",
+  promo:SP+":v:/g/personal/mariagiovanna_sarti_cultura_gov_it/IQCHs7iCsY6DTIi9YN13r1hOAVsqLxfKZpKB5z5AD-Xy7KA?e=CfQs0n",
+  gruppi:SITE+"visita/gruppi/"
+};
+const G=id=>SP+":b:/g/personal/mariagiovanna_sarti_cultura_gov_it/"+id;
+const YT=id=>"https://youtu.be/"+id;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ext=(href,txt,cls)=>`<a class="${cls||""}" href="${href}" target="_blank" rel="noopener">${txt}</a>`;
+const ph=(img,tone,note)=>`<div class="ph ${tone||""}">${img?`<img src="img/${img}.jpg" alt="" loading="lazy">`:""}${note?`<span class="ph-note">${note}</span>`:""}</div>`;
+const gallery=(imgs,label)=>`<div class="gallery" role="list" aria-label="${esc(label||"Foto")}">${imgs.map((n,i)=>`<button role="listitem" data-lb="${imgs.join(",")}" data-i="${i}" aria-label="Apri foto ${i+1} di ${imgs.length}"><img src="img/g/${n}.jpg" alt="" loading="lazy"></button>`).join("")}</div>`;
+const go=(page,anchor)=>`#${page}${anchor?"/"+anchor:""}`;
+
+const STD="Due incontri a scuola di 1 ora e un incontro in Galleria di 1 ora, di lunedì";
+const PROJ=[
+ {id:"museo-a-scuola-bernini-canova",family:"Il museo a scuola, la scuola al museo",title:"Alla scoperta di Bernini e Canova",gradi:["pri","sec1"],aud:"Consigliato per la scuola primaria e secondaria di primo grado",dur:STD,img:"hero",mappa:true,
+  text:["La scultura seicentesca di Gian Lorenzo Bernini permette di approfondire tematiche quali la forza del movimento, le espressioni, le passioni e il mito. Attività didattico-laboratoriali di tipo teatrale si sviluppano in galleria davanti alle opere di Gian Lorenzo Bernini, creando un'interazione diretta tra i giovani e le sculture.","Dopo una lezione introduttiva a scuola ed aver svolto le attività laboratoriali in galleria, si torna a scuola per la produzione di materiali creativi differenti in base alle fasce di età."]},
+ {id:"museo-a-scuola-caravaggio",family:"Il museo a scuola, la scuola al museo",title:"Alla scoperta di Caravaggio",gradi:["pri","sec1"],aud:"Consigliato per la scuola primaria e secondaria di primo grado",dur:STD,img:"percorso-caravaggio-palafrenieri",mappa:true,
+  text:["La pittura di Caravaggio permette di analizzare i gesti, che svolgono un ruolo essenziale sia a livello linguistico che emozionale, presenti nei vari personaggi delle opere di Caravaggio, e di ripercorrere l'importanza di tematiche quali il ritratto, la pittura di genere, la luce e il colore, le espressioni e le passioni.","Dopo una lezione introduttiva a scuola ed aver svolto le attività laboratoriali in galleria, si torna a scuola per la produzione di materiali creativi. Ed ecco la creazione di disegni, interviste impossibili a Caravaggio e storie fantastiche."]},
+ {id:"museo-a-scuola-mosaico",family:"Il museo a scuola, la scuola al museo",title:"Il mosaico, l'affresco e le loro tecniche",gradi:["pri","sec1"],aud:"Consigliato per la scuola primaria e secondaria di primo grado",dur:STD,img:"percorso-mosaico-salone",mappa:true,
+  text:["L'attività riguarda lo studio dei mosaici e della rappresentazione allegorica dell'affresco della volta, presenti nel Salone Mariano Rossi. Storia e descrizione dei mosaici pavimentali in rapporto con il soffitto: la tecnica, l'allegoria e le storie.","L'attività didattico-laboratoriale in galleria prevede una caccia al tesoro e in classe la produzione di materiali didattici: mosaici di storie per liberare la fantasia, e per i più piccoli mosaici creati su sagome di figure di gladiatori."]},
+ {id:"storie-di-ieri",family:"La Galleria Borghese e l'antico",title:"Storie di ieri per il museo di domani",gradi:["pri","sec1"],aud:"Per la scuola primaria (consigliato alle classi quinte) e secondaria di primo grado",dur:STD,img:"percorso-antico-sala-busti",mappa:true,isNew:true,
+  text:["La riscoperta della collezione d'arte antica consente agli studenti di approfondire la conoscenza della Roma seicentesca, mettendo in luce le pratiche di acquisizione e le frequenti modifiche, integrazioni e restauri subiti dalle opere.","L'analisi della collezione Borghese offre inoltre uno spunto critico per interpretare le opere moderne esposte nelle stesse sale, mettendo in evidenza la sinergia e il dialogo tra antico e contemporaneo."],
+  phases:["Fase 0: incontri di programmazione e formazione con i docenti, in Galleria o a scuola.","Fase 1: due incontri a scuola e una visita-laboratorio in Galleria."]},
+ {id:"tra-museo-e-natura",family:"Tra museo e natura",title:"La Galleria Borghese, i Giardini Segreti e il parco",gradi:["pri","sec1"],aud:"Per la scuola primaria e secondaria di primo grado",dur:STD+", in primavera",img:"villa",mappa:true,isNew:true,
+  text:["Il museo si apre dalla sua collezione interna alla dimensione naturalistica inaugurata da Scipione Borghese. Nei Giardini Segreti gli studenti esploreranno il collezionismo botanico mediante attività ludiche e cacce al tesoro; questi percorsi li guideranno quindi alla scoperta delle collezioni pittoriche e scultoree.","All'interno del museo gli alunni impareranno infatti a riconoscere come la rappresentazione della natura e la varietà botanica si riflettano sia nel giardino sia nelle opere d'arte esposte. In caso di pioggia il progetto si svolge solo negli spazi interni della Galleria."],
+  phases:["Fase 0: incontri di programmazione e formazione con i docenti, in Galleria o a scuola.","Fase 1: due incontri a scuola e una visita-laboratorio in Galleria."]},
+ {id:"progettiamo-una-mostra",family:"Progettiamo una mostra",title:"Laboratorio per giovani curatori",gradi:["sec2"],aud:"Per la scuola secondaria di secondo grado, percorso di Formazione scuola-lavoro (ex PCTO)",dur:"10 ore, in cinque incontri da 2 ore in Galleria",img:"mostra",mappa:true,
+  text:["Dopo un'analisi degli spazi e della collezione Borghese, i ragazzi verranno chiamati a ideare e simulare le fasi della realizzazione di una mostra a propria scelta a partire dalle sale del museo. Avranno così modo di conoscere le dinamiche e il funzionamento della realtà museale, nonché dei ruoli delle personalità coinvolte.","Inoltre rifletteranno in modo ampio sulle relazioni tra i vari musei, nazionali e internazionali, e sui possibili collegamenti tematici tra le loro opere."],
+  goals:"Realizzare un progetto espositivo producendo materiale grafico e informativo; lavorare in gruppo; entrare in un processo di condivisione di valori e saperi; creare familiarità tra studenti e personale del Museo e offrire spunti professionali."},
+ {id:"museo-in-posa",family:"Museo in posa, Borghese in movimento",title:"La danza nell'arte, percorsi di movimento",gradi:["inf"],aud:"Consigliato per la scuola dell'infanzia",dur:"Un incontro a scuola di 1 ora e 30 minuti e un incontro in Galleria di 1 ora, di lunedì",img:"percorso-museo-in-posa-danza",gal:["danza-1","danza-2","danza-3","danza-4","danza-5","danza-6"],mappa:true,
+  text:["Nel progetto il linguaggio del corpo diventa strumento per l'esperienza del movimento, delle gestualità e degli affetti. La danza è il nesso attraverso il quale creare un'occasione virtuosa di conoscenza delle opere della Galleria Borghese.","Si vivrà un'esperienza immersiva e a tutto tondo nella cornice coreografica della Galleria Borghese, dove la danza svolgerà un'importante funzione educativa."]}
+];
+const PR=Object.fromEntries(PROJ.map(p=>[p.id,p]));
+
+const FAM={
+ "Il museo a scuola, la scuola al museo":{sub:"Conoscere per formare, partecipare per conservare",
+  intro:["È il progetto principale con il quale la Galleria Borghese partecipa alla Mappa della Città Educante fin dall'anno scolastico 2022/2023. Con questo progetto la Galleria Borghese si propone come museo accogliente e allo stesso tempo capace di varcare i propri confini, per creare episodi non occasionali di incontro tra le persone (i docenti, i ragazzi, gli operatori del museo) nei luoghi del proprio quotidiano: il museo e la scuola.","Il progetto prevede una programmazione sull'intero anno scolastico, con incontri a scuola e visite mirate al Museo, modulabile secondo le esigenze educative, le età dei ragazzi, le realtà della classe e dei contesti sociali. Alla base c'è un grosso lavoro di progettazione condivisa (una fase 0), che può includere anche un momento formativo per gli insegnanti."],
+  modules:["La pittura: Caravaggio, il ritratto, la pittura di genere, la luce, il colore, le espressioni, le passioni.","La scultura: Bernini, la forza del movimento, le espressioni, le passioni, le storie, il mito; Canova, il rapporto con il Barocco e con l'arte classica.","Il mosaico e la grande rappresentazione allegorica: il salone con i mosaici romani e la decorazione della volta, la tecnica, l'allegoria, le storie."],
+  phases:["Fase 1, introduttiva, a scuola: gli operatori del Museo avviano il dialogo con i ragazzi e presentano i temi del modulo.","Fase 2, centrale: la visita al Museo circoscritta al tema del modulo, condotta dagli stessi operatori, in alcune sale e il lunedì mattina, giorno di chiusura del Museo.","Fase 3, conclusiva, di nuovo a scuola: si raccolgono impressioni, si elaborano materiali, si discute dell'esperienza."]},
+ "Museo in posa, Borghese in movimento":{
+  intro:["Il linguaggio della danza e del teatro diventa strumento per l'esperienza del movimento, dei corpi, delle gestualità e degli affetti. Agli alunni viene attribuito il ruolo di protagonisti, attori principali all'interno di un percorso di fruizione consapevole, nella cornice coreografica della Galleria Borghese.","L'intenzione è quella di creare un legame di familiarità ed empatia tra le opere e gli alunni."],
+  phases:["Fase 0: incontri di programmazione e formazione con i docenti, in Galleria o a scuola.","Fase 1: un incontro a scuola.","Fase 2: una visita-laboratorio in Galleria."]},
+ "Progettiamo una mostra":{sub:"Un museo al servizio della società",imgNote:"Copertina indicata dal Servizio Educativo: IMG_9688",
+  intro:["È la proposta della Galleria Borghese per il percorso di Formazione scuola-lavoro (ex PCTO): un'esperienza formativa volta alla conoscenza delle opere della Galleria e alla creazione di un progetto di mostra. Al termine di una fase di studio, gli studenti realizzano una mostra didattica, da presentare preferibilmente a scuola, producendo i materiali espositivi."],
+  phases:["Fase 0: incontri di programmazione e formazione con i docenti, in Galleria o a scuola.","Fase 1: incontri a scuola, il cui numero si definisce nella fase 0."]},
+ "La Galleria Borghese e l'antico":{sub:"Tra uso, riuso e racconto"},
+ "Tra museo e natura":{}
+};
+
+const ARCH=[
+ {y:"2025/2026",pdf:L.mappa2526,dataNote:"Copertina dei dati di bassa qualità: da sostituire",projects:["Il museo a scuola, la scuola al museo","Museo in posa, Borghese in movimento","Bernini e il teatro: l'arte parla di noi","Progettiamo una mostra"],
+  bernini:true,
+  mat:[["A scuola e al museo: un progetto per tutte le età",5],["A inventar le storie…",5],["Abilità diverse",6],["Il nostro museo",3,"Asisium storie (PDF)"]]},
+ {y:"2024/2025",pdf:L.mappa2425,stats:[["240","progetti nella Mappa"],["33","soggetti partecipanti"],["4","progetti della Galleria"],["70","classi"],["1.390","alunni"]],
+  mat:[["A scuola e al museo: un progetto per tutte le età",0,"Interviste a Bernini (PDF)"],["A inventar le storie… Caravaggio e dintorni",6],["Abilità diverse",2],["Il nostro museo",2]]},
+ {y:"2023/2024",pdf:L.mappa2324,
+  mat:[["Enea, Anchise e Ascanio di Gian Lorenzo Bernini: le emozioni di un abbandono, la speranza del futuro",["enea-1","enea-2","enea-3","enea-4","enea-5","enea-6"],"Laboratorio sull'Enea, Anchise e Ascanio"],["A scuola e al museo: un progetto per tutte le età",0,"Intervista a Bernini (PDF)"],["A inventar le storie…",2],["Abilità diverse",["mosaico-1","mosaico-2","mosaico-3","mosaico-4","mosaico-5"],"Laboratorio mosaico"],["Il nostro museo",0,"Visconti (PDF)"]]},
+ {y:"2022/2023",pdf:L.mappa2223,
+  mat:[["A scuola e al museo: un progetto per tutte le età",1,"Art Analysis (PDF)"],["A inventar le storie…",0,"Boccioni, storie di Caravaggio (PDF)"],["Abilità diverse, alla ricerca di se stessi (a partire dagli autoritratti)",["autoritratti-1","autoritratti-2","autoritratti-3","autoritratti-4","autoritratti-5","autoritratti-6"],"Autoritratti"],["Il nostro museo",1,"Bernini (PDF)"]]}
+];
+
+const SERIES=[
+ {id:"cari-bambini",title:"Cari bambini vi aspettavo!",tone:"t2",lead:"Una visita speciale alla Galleria Borghese con due guide d'eccezione, accolti dal cardinale Scipione, tra api che ronzano, bambini con le ali che giocano, orchi spaventosi e molto altro ancora.",
+  credit:"A cura di Marzia Di Tanna ed Emanuela Mangia. Video animazione per bambini dai 4 agli 8 anni e le loro famiglie.",
+  eps:[["I episodio: Un risveglio tutto speciale","Virginia, la nipotina di Bernardino Licinio, e il piccolo Sonno dell'Algardi esplorano quadri e sculture della collezione e incontrano il cardinale Scipione Borghese.","CovhNxWsF_A"],
+       ["II episodio: La scorpacciata di miele e un buffo dromedario","In volo con i due amici si conosce il padrone di casa e la sua passione per i fiori rari, una dea molto vanitosa e suo figlio ghiotto di miele.","-4DRJ6yMmw4"],
+       ["III episodio: Ucci, ucci… Quanti bocconcini appetitosi!","Una carrozza-uovo trainata da un dromedario porta Virginia e Sonno dentro un quadro di Tiziano, tra Eros e il suo fratellino.","Mt5QVR1Lrkg"],
+       ["IV episodio","Su invito del cardinale Scipione, Sonno e Virginia cercano un chicco di melagrana per consolare la fanciulla che piange.","U76g8IHHiWE"]]},
+ {id:"fiabe",title:"Fiabe a regola d'arte",tone:"t3",lead:"Fiabe animate che raccontano le piccole imprese del limone Giulio, ispirate dalle opere della Galleria Borghese.",
+  credit:"A cura di Micaela Carbonara e Fabrizia Puca.",
+  eps:[["Un cupido supereroe!","Cupido, tre intrepidi amici e un cuoco dormiglione, nella fiaba ispirata a Venere che benda Amore di Tiziano.","R6r4Xnsucoc"],
+       ["Una dama freddolosa","Il limone Giulio e l'amica Margherita aiutano una fanciulla con uno strano animaletto a tornare nel suo palazzo: la Galleria Borghese.","Kb2nQX5BP7I"],
+       ["Che allegra danza rock!","Giulio, Margherita e Guglielmo finiscono dentro il quadro Danza campestre e riportano la musica con una grande festa.","qgE63u-iQHk"],
+       ["Che stupore, tutto cambia!","In una notte di luna piena la Dafne di Bernini si trasforma in un'opera d'arte contemporanea.","MMFPVpPVZSs",true]]}
+];
+
+const FANT=[
+ ["Perché una <i>Fantastica</i> Galleria Borghese?",["Quando la fruizione del patrimonio museale si rivolge all'infanzia e all'adolescenza propone spesso attività laboratoriali in cui l'arte è oggetto di analisi, catalogazione storica, identificazione e replica di tecniche. L'eccellenza del pensiero pedagogico del Novecento, da Gianni Rodari a Jerome Bruner, da Bruno Ciari a Bruno Munari, ha invece esaltato un approccio creativo e attivo al sapere, sottolineando il valore insostituibile dell'elaborazione di storie e racconti.","Per i bambini l'opera d'arte è, di per sé, occasione per alimentare l'immaginazione. Proporre loro una creativa contaminazione tra opere diverse è l'occasione per elaborare una <i>grammatica dell'arte</i> e maturare una forte affezione nei confronti del patrimonio comune: ci si innamora di ciò che stupisce e intriga, si ama ciò che si è imparato a conoscere, ci si impegna a proteggere ciò con cui si stabilisce un legame creativo e affettivo.","Il progetto dialoga con le esperienze educative nazionali e internazionali sostenute dall'Unione Europea (il 2018 Anno Europeo del Patrimonio Culturale) e si pone nel solco della tradizione di Paola Della Pergola e della sua idea di museo come “esperienza sociale”."]],
+ ["L'obiettivo e il fondamento",["L'obiettivo è elaborare e fornire un modello di libera didattica museale in cui arte e infanzia siano in una relazione costante e creativa, passibile di ulteriori sviluppi e modalità di ricerca e di approfondimento.","Il fondamento è il principio dell'educazione al patrimonio come finalità istituzionale, e non accessoria, del Museo, come definita dall'art. 101 del Codice dei Beni culturali (d.lgs. 42/2004) e, da ultimo o da principio, dall'articolo 9 della Costituzione."]],
+ ["Come fare? L'occhio “nudo” dei bambini",["Di solito adulti competenti stabiliscono percorsi di visita, evidenziano dettagli, suggeriscono punti di vista: bambini e ragazzi guardano ciò che l'adulto vuole che guardino. La <i>Fantastica</i> Galleria Borghese rovescia questo punto di vista e costruisce un percorso giocoso e creativo in cui l'occhio “nudo” dell'infanzia esplora liberamente le opere, si mette in relazione con loro e le mette in relazione tra loro, grazie alla pratica dell'affabulazione.","Per parafrasare Rodari, ci ripromettiamo di disegnare una mappa dell'arte di inventare storie dell'arte."]],
+ ["Le sale della Galleria come atelier di narrazione",["L'insieme della Galleria Borghese e il suo contesto, dalla villa alle sale, senza dimenticare i giardini, si propongono come un caleidoscopico “set”, un vero teatro in cui bambini e ragazzi possano scoprire e imbastire racconti. L'intento è fare di ogni sala espositiva un luogo narrativo in cui le opere dialoghino secondo l'intreccio di una o più storie."]]
+];
+
+const BERNINI_T="È il progetto dedicato alla scuola secondaria di I e II grado. Ai protagonisti dei gruppi scultorei di Gian Lorenzo Bernini conservati nella Galleria Borghese manca solo la voce e un palcoscenico in cui fare accadere le proprie storie: attraverso esercizi teatrali i ragazzi si immedesimano nelle situazioni scolpite da Bernini, per poi riflettere, individualmente e in classe, su se stessi e sui collegamenti delle storie mitologiche con l'attualità.";
+
+/* ---------- Le pagine: 5 destinazioni + la pagina Education ---------- */
+const SECTIONS=[
+  {title:"Scuola",to:go("scuola"),img:"scuola",kind:"foto"},
+  {title:"Famiglie",to:go("famiglie"),img:"famiglie",kind:"foto",note:"Foto provvisoria"},
+  {title:"Progetti speciali",to:go("progetti-speciali"),img:"fantastica",kind:"foto"},
+  {title:"Formazione / Educazione permanente",to:go("formazione","formazione"),img:"formazione-operatrice-gruppo",kind:"foto",note:"Provvisoria: la scelta del cliente è _STC8671"},
+  {title:"Tirocini e orientamento",to:go("formazione","tirocini"),img:"tirocini-studenti-istituto-nobile",kind:"foto",note:"Provvisoria: la scelta del cliente è IMG_8826"},
+  {title:"Materiali utili",to:go("materiali"),tone:"illu",kind:"illu",note:"Copertina della guida"},
+  {title:"Borghese Kids",to:"",tone:"illu",kind:"illu",note:"Illustrazione da definire"}
+];
+const ASSETS={
+ "Scuola e docenti":[
+  ["Offerta Formativa 2026/2027",L.offerta2627,"PDF · 14 pp."],
+  ["Piano delle attività educative 2026",L.piano2026,"PDF"],
+  ["Mappa della Città Educante 2025/2026",L.mappa2526,"PDF"],
+  ["Interviste a Bernini (materiali 2024/2025)",G("IQASSmCLZZHLSI-egQx69sveAVD23JYmPgHW6gMP9Mw_asY?e=uyVuoz"),"PDF"],
+  ["Art Analysis (materiali 2022/2023)",G("IQBwDapvZBNFSJ7XWWCbRA2fAS7cQ9yWIjkK4yAbww0pNHE?e=DoYGJ9"),"PDF"]],
+ "Famiglie":[
+  ["La piccola guida e la mappa, in cinque lingue",go("famiglie","guida"),"PDF"],
+  ["Cari bambini vi aspettavo! · 4 episodi",go("famiglie","da-vedere"),"Video"],
+  ["Fiabe a regola d'arte · 4 episodi",go("famiglie","da-vedere"),"Video"]],
+ "Progetti speciali":[
+  ["Per una Fantastica Galleria Borghese · il filmato completo (GAB DEF 2026)",L.gabdef,"Video"],
+  ["Manuale 1. Orientamenti pedagogici e indicazioni operative","","In arrivo"]]
+};
+const LANG=[["Italiano","IQDNQeBSFGmeS6P9qXVHKoLzAUdyXdfOf2lEuJUG3Q3yUWU?e=JNwkys","IQA5v8BoR8_qQ5kGy01r1PR8AQU1PJmhTKYJ6b73IXHkJwg?e=N5Mye2"],["English","IQDsx57C0-qxSKnznRQ4y5t9AVMgAHHjpBtUC1Qz4WTMiM8?e=vL4P4W","IQD8-X89QgJkRZPqduvX5QS5AYCVZAJSyCXzq0OVXmdfNGU?e=MH4C1G"],["Français","IQBpAOaW2TGqSp-wuMe-SQpbAQwQt-9SjUjRyVCrjPB6LDc?e=0SCMCh","IQDonZQ_U2WUQL65nxmduVK_AYiDu-jZFmiKhLxgNSeFMG0?e=UK4ksw"],["Español","IQB058Afc97DTJ4a5WCFtZolAeoFNu5DmHEuhR-_3mskmFE?e=BuWQ2H","IQCtcK8J75PuSbwl-rt5CdeHASPRZcauEpu3gm4bDV9sC98?e=uU8AZW"],["Deutsch","IQDg1xMYD8KjQ4r6jIxsSBCmARFaWKzOxPZh2f__e-qs9-A?e=gN7fRD","IQCsXPKG-zuFRqjxlxZMD3MSAS6o577MTl1eiE_Wp0-EYWs?e=o5Z7K3"]];
+const GR={inf:"Infanzia",pri:"Primaria",sec1:"Secondaria di I grado",sec2:"Secondaria di II grado"};
+
+/* ---------- Parti comuni ---------- */
+function top(crumbs,title,sub,band){
+  return `${band===false?"":`<div class="band" style="background-image:url(img/${band||"villa"}.jpg)"></div>`}
+  <div class="wrap"><nav class="crumbs" aria-label="Percorso"><a href="#education">Home</a><i>›</i><a href="#education">Visita</a>${crumbs.map(c=>`<i>›</i>${c[1]?`<a href="${c[1]}">${c[0]}</a>`:`<span>${c[0]}</span>`}`).join("")}</nav>
+  <div class="ptitle"><h1>${title}</h1>${sub?`<p>${sub}</p>`:""}</div></div>`;
+}
+const toc=items=>`<ul class="toc" aria-label="In questa pagina">${items.map(a=>`<li><a href="${a[0]}">${a[1]}</a></li>`).join("")}</ul>`;
+const contact=nl=>`<div class="wrap"><section class="contact"><div><h2>Contatta il Servizio Educativo</h2><p>Per informazioni e per concordare i percorsi: <a class="lnk" href="mailto:${MAIL}" target="_blank" rel="noopener">${MAIL}</a></p><p style="color:var(--muted)">Maria Giovanna Sarti (responsabile), Giulia Bandini, Sara Sciascia · tel. 06 67233769</p><div class="btns"><a class="btn btn-one" href="mailto:${MAIL}" target="_blank" rel="noopener">Contatta il Servizio Educativo</a></div></div>${nl?`<form class="nl" onsubmit="return false"><h2>Newsletter</h2><label for="nl-m">Email (obbligatoria)</label><input id="nl-m" type="email" autocomplete="off"><div class="row"><div><label for="nl-n">Nome</label><input id="nl-n" autocomplete="off"></div><div><label for="nl-c">Cognome</label><input id="nl-c" autocomplete="off"></div></div><div><button type="submit" class="btn btn-four" disabled title="Nel prototipo il modulo non invia">Iscriviti</button></div></form>`:`<div><h2>Offerta formativa 2026/2027</h2><p>Tutti i percorsi per le scuole, con modalità e contatti per prenotare.</p>${ext(L.offerta2627,"Scarica l'offerta formativa","btn btn-four")}</div>`}</section></div>`;
+const files=list=>`<ul class="files">${list.map(f=>`<li><span>${f[1]?(f[1].startsWith("#")?`<a href="${f[1]}">${esc(f[0])}</a>`:ext(f[1],esc(f[0]))):esc(f[0])}</span><span>${f[2]}</span></li>`).join("")}</ul>`;
+
+/* ---------- Education ---------- */
+function vEducation(){
+  return `<div class="hero"><img src="img/hero.jpg" alt="Una classe nella Sala di Paolina con un'operatrice del Servizio Educativo"><span class="vnote">Qui il video header: 15 secondi, senza testo e senza audio</span><button class="pause" type="button" aria-label="Metti in pausa il video">❚❚</button></div>
+  ${top([["Education"]],"Education","Il Servizio Educativo della Galleria Borghese",false)}
+  <div class="wrap">
+   <div class="cols" style="padding-bottom:30px">
+    <div class="txt"><p>La Galleria Borghese è un Museo, aperto al pubblico e al servizio della società. Promuove la ricerca e la crescita culturale e contribuisce allo sviluppo sociale della comunità locale e della collettività. Ha dunque tra le proprie finalità istituzionali l'educazione, lo studio e il diletto (enjoyment).</p>
+     <p>Un tale progetto di crescita collettiva viene promosso, sostenuto e coordinato nell'ambito del Servizio Educativo, che vanta una lunga tradizione e una storia importante. Il Servizio Educativo ha come obiettivo primario quello di promuovere il Museo come luogo di educazione al patrimonio e ai suoi valori. Lavora in maniera partecipata e condivisa con la società civile per rendere più comprensibili, fruibili e accessibili le proprie collezioni ai diversi pubblici.</p></div>
+    <div class="txt"><h3>Piano annuale delle attività educative</h3><p>Il documento programmatico annuale ideato per promuovere la conoscenza del patrimonio storico-artistico italiano e la sua funzione civile.</p><div>${ext(L.piano2026,"Scarica il Piano 2026","btn btn-four")}</div></div>
+   </div>
+   <section class="sec"><h2>In evidenza</h2>
+    <div class="feat">${ph("caravaggio")}<div class="body"><span class="k">Anno scolastico 2026/2027</span><h3>La nuova offerta formativa per le scuole</h3><p style="margin:0">Sette percorsi gratuiti, dall'infanzia alla secondaria di secondo grado, con incontri a scuola e in Galleria il lunedì.</p><a class="btn btn-one" href="${go("scuola","percorsi")}">Scopri i percorsi</a></div></div>
+   </section>
+   <section class="sec"><h2>Le attività educative</h2>
+    <div class="boxes">${SECTIONS.map(x=>`<${x.to?`a href="${x.to}"`:"div"} class="box${x.to?"":" off"}">${ph(x.img,x.tone,x.note)}<div class="in"><h2>${x.title}</h2><span class="btn">${x.to?"Scopri":"Prossimamente"}</span></div><span class="kind">${x.kind==="illu"?"Illustrazione":"Foto"}</span></${x.to?"a":"div"}>`).join("")}</div>
+   </section>
+  </div>${contact(true)}`;
+}
+
+/* ---------- Scuola ---------- */
+function projAcc(p){
+  const f=FAM[p.family]||{};const ph_=p.phases||f.phases;
+  return `<details class="acc" id="p-${p.id}"><summary><b>${esc(p.family)}${p.family!==p.title?": "+esc(p.title):""}${p.isNew?' <span style="color:var(--mg);font-size:.875rem">· Novità</span>':""}</b><small>${p.gradi.map(g=>GR[g]).join(" · ")}</small></summary><div class="inner pgrid">
+   ${ph(p.img,p.tone||"t2",f.imgNote||(p.img?"":"Foto orizzontale da scegliere"))}
+   <div class="txt">${p.text.map(t=>`<p>${esc(t)}</p>`).join("")}
+    ${f.intro?`<h3>Il progetto${f.sub?": "+esc(f.sub):""}</h3>${f.intro.map(t=>`<p>${esc(t)}</p>`).join("")}`:""}
+    ${f.modules?`<h3>I tre moduli</h3><ul>${f.modules.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+    ${p.goals?`<h3>Obiettivi</h3><p>${esc(p.goals)}</p>`:""}
+    ${ph_?`<h3>Le fasi</h3><ul>${ph_.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+    ${p.gal?`<h3>Le foto del percorso</h3>${gallery(p.gal,"Foto del percorso "+p.title)}`:""}
+    <div class="info"><dl><div><dt>Destinatari</dt><dd>${esc(p.aud)}</dd></div><div><dt>Durata</dt><dd>${esc(p.dur)}</dd></div><div><dt>Costo</dt><dd>Gratuito</dd></div></dl></div>
+    <div class="btns"><a class="btn btn-one" href="mailto:${MAIL}?subject=${encodeURIComponent("Prenotazione: "+p.family+" – "+p.title)}" target="_blank" rel="noopener">Prenota una visita</a></div>
+   </div></div></details>`;
+}
+function vScuola(){
+  return `${top([["Education","#education"],["Scuola"]],"Scuola","Percorsi gratuiti per le classi, costruiti insieme ai docenti, con incontri a scuola e in Galleria.","scuola")}
+  <div class="wrap">${toc([[go("scuola","visita"),"La visita al museo"],[go("scuola","percorsi"),"I percorsi 2026/2027"],[go("scuola","mappa"),"Mappa della Città Educante e archivio"],[go("scuola","docenti"),"Per i docenti"]])}
+   <section class="sec" id="visita"><h2>La visita al museo</h2>
+    <div class="cols"><div class="txt">
+      <p>I gruppi scolastici sono i benvenuti. Si possono prenotare visite al museo con diverse modalità:</p>
+      <ul><li>con visita guidata propria, a cura di guida abilitata o docente (obbligatorio l'uso di auricolari);</li><li>con visita guidata richiesta al concessionario, a cura di operatori specializzati, in italiano o in lingua;</li><li>senza visita guidata.</li></ul>
+      <p>I gruppi scuola sono ammessi fino a un massimo di 25 studenti, oltre all'eventuale guida e ai docenti accompagnatori.</p>
+      <p>Per prenotare il gruppo chiamare lo 0382083649 oppure scrivere a <a class="lnk" href="mailto:prenotazioniborghese@consorzioaion.net" target="_blank" rel="noopener">prenotazioniborghese@consorzioaion.net</a>.</p>
+      <div>${ext(L.gruppi,"Vai alla pagina Gruppi","btn btn-four")}</div></div>
+     <div style="display:grid;gap:16px;align-content:start"><div style="aspect-ratio:16/9">${ph("scuola-visita-gruppo-apollo-dafne")}</div>
+      <div class="info"><b>Visite guidate richieste al concessionario</b><dl><div><dt>In italiano</dt><dd>biglietto della propria categoria, se dovuto, + 1 € prenotazione + 1,50 € auricolare obbligatorio a persona + 80 € a gruppo</dd></div><div><dt>In inglese</dt><dd>stessi costi a persona + 140 € a gruppo</dd></div></dl></div></div></div>
+   </section>
+   <section class="sec" id="percorsi"><h2>I percorsi 2026/2027</h2>
+    <div class="cols" style="margin-bottom:18px"><div class="txt"><p>Ogni percorso si concorda con i docenti, adattando il lavoro alle esigenze della classe. Tutti i progetti sono gratuiti. Gli incontri in classe si fissano con la scuola; quelli in Galleria si svolgono di lunedì, giorno di chiusura del museo.</p></div>
+     <div class="btns" style="align-content:start">${ext(L.offerta2627,"Scarica l'offerta formativa","btn btn-one")}</div></div>
+    ${PROJ.map(projAcc).join("")}
+   </section>
+   <section class="sec" id="mappa"><h2>La Mappa della Città Educante</h2>
+    <div class="cols"><div class="txt">
+     <p>La <i>Mappa della Città Educante</i> è un'iniziativa dell'Assessorato alla Scuola, Formazione e Lavoro e del Dipartimento Scuola, Formazione e Lavoro e Formazione professionale di Roma Capitale: un catalogo di iniziative didattico-formative gratuite per le scuole della città di ogni ordine e grado, giunto alla quarta edizione.</p>
+     <p>La Galleria Borghese ha preso parte fin dall'inizio a questa iniziativa, proponendo più di un progetto ogni anno. Ogni progetto prevede incontri a scuola e al museo, a cura degli stessi operatori didattici: il Museo non è solo accogliente, ma esce dalle proprie mura e si apre alla società civile.</p>
+     <h3>I progetti in corso</h3>
+     <ul>${[...new Set(PROJ.map(p=>p.family))].map(f=>{const p=PROJ.find(x=>x.family===f);return `<li><a class="lnk" href="${go("scuola","p-"+p.id)}">${esc(f)}</a></li>`}).join("")}</ul>
+     <div class="btns">${ext(L.mappaSito,"Sito della Mappa","btn btn-four")}${ext(L.mappa2526,"Scarica la Mappa 2025/2026","btn btn-four")}</div></div>
+     <div style="aspect-ratio:4/3">${ph("mappa-citta-educante-operatrice-apollo-dafne")}</div></div>
+    <h3 class="h-sec" style="margin-top:30px;font-size:1.25rem" id="archivio">Archivio</h3>
+    ${ARCH.map(archYear).join("")}
+    <details class="acc"><summary><b>Offerte formative precedenti</b></summary><div class="inner">${files([["Offerta formativa 2025/2026",L.offerta2526,"PDF"],["Offerta formativa 2024/2025",L.offerta2425,"PDF"]])}</div></details>
+   </section>
+   <section class="sec" id="docenti"><h2>Per i docenti</h2>
+    <div class="cols"><div class="txt"><h3>La formazione per i docenti</h3><p>Ogni progetto parte da una fase 0 di programmazione condivisa, che può includere un momento formativo per gli insegnanti. Il programma completo è nella pagina Formazione.</p><div><a class="btn btn-four" href="${go("formazione","formazione")}">Vai a Formazione</a></div></div>
+     <div class="txt"><h3>Materiali</h3>${files(ASSETS["Scuola e docenti"].slice(3))}<div><a class="btn btn-four" href="${go("materiali")}">Scopri i materiali</a></div></div></div>
+   </section>
+  </div>${contact(false)}`;
+}
+function archYear(a){
+  return `<details class="acc"><summary><b>Anno scolastico ${a.y}</b></summary><div class="inner">
+   ${files([["Mappa della Città Educante "+a.y,a.pdf,"PDF"],["Documentazione dell'anno: dati, immagini e materiali","","In arrivo"]])}
+   ${a.projects?`<p style="margin:0"><b>I progetti dell'anno:</b> ${a.projects.map(esc).join(" · ")}</p>`:""}
+   ${a.bernini?`<div class="pgrid">${ph("","t2","Foto HD con i ragazzi che mimano le statue (es. DSC00279) o la scultura; niente volti pixelati")}<div class="txt"><h3>Bernini e il teatro: l'arte parla di noi</h3><p>${esc(BERNINI_T)}</p></div></div>`:""}
+   ${a.stats?`<div class="stats">${a.stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div>`:`<p class="soon" style="margin:0">I dati dell'anno arrivano dal Servizio Educativo.</p>`}
+   <div><b>I materiali</b>${a.mat.map(m=>`<div class="matg"><span>${esc(m[0])}${m[2]?` · <span style="color:var(--muted)">${esc(m[2])}</span>`:""}</span>${Array.isArray(m[1])?gallery(m[1],m[0]):m[1]?`<span class="soon" style="font-size:.875rem">${m[1]} foto in arrivo</span>`:""}</div>`).join("")}</div>
+   <p class="soon" style="margin:0;font-size:.875rem">Le foto dei laboratori, scattate con il cellulare, restano come documentazione in formato ridotto.</p>
+  </div></details>`;
+}
+
+/* ---------- Famiglie ---------- */
+function vFamiglie(){
+  return `${top([["Education","#education"],["Famiglie"]],"Famiglie","Itinerari che raccontano in modo diverso le “Storie della Borghese”, adatti anche ai più piccoli.","famiglie")}
+  <div class="wrap">${toc([[go("famiglie","visita"),"La visita al museo"],[go("famiglie","guida"),"La piccola guida"],[go("famiglie","da-vedere"),"Da vedere"],[go("famiglie","da-leggere"),"Da leggere"]])}
+   <section class="sec" id="visita"><h2>La visita al museo</h2>
+    <div class="cols"><div class="txt"><p>Una particolare attenzione è rivolta alle famiglie che visitano il Museo. A loro sono destinati gli itinerari tematici che raccontano in modo diverso le “Storie della Borghese”, pensati per diverse età: presentano opere, artisti, e non solo, e invitano a partecipare attivamente alla narrazione.</p><p>I più piccoli, e anche i più grandi fino a 18 anni, hanno diritto all'ingresso gratuito, ma la prenotazione è obbligatoria anche per loro. Nei giorni di apertura al pubblico sono sempre i benvenuti.</p></div>
+     <div class="info"><b>Visite in famiglia</b><p style="margin:0">Ogni sabato e domenica alle 16:30, per bambini dai 5 agli 11 anni.</p><div><a class="btn btn-four" href="#famiglie">Vedi le date nel Calendario</a></div></div></div>
+   </section>
+   <section class="sec" id="guida"><h2>La piccola guida</h2>
+    <div class="cols"><div class="txt"><p><i>La Galleria Borghese. Osserva scopri gioca</i>, con la relativa mappa del museo, è realizzata da Lapis, a cura di Luisa Mattia per i testi e di Desideria Guicciardini per le illustrazioni. Accompagna bambini e famiglie che visitano il museo in autonomia: storie curiose, particolari inediti, dettagli da scoprire e giochi che invitano a esplorare gli angoli più segreti del museo. È a disposizione gratuita, in cinque lingue.</p>
+      ${files(LANG.map(l=>[l[0]+": guida e mappa",G(l[1]),"PDF"]))}</div>
+     <div class="ph" style="aspect-ratio:3/4;max-width:220px"><span class="ph-note">Copertina della guida, nel testo</span></div></div>
+   </section>
+   <section class="sec" id="da-vedere"><h2>Da vedere</h2>
+    <p style="margin:0 0 14px">Materiali per preparare la visita, trascorrere del tempo in allegria con i personaggi dei nostri racconti, sognare ad occhi aperti.</p>
+    ${SERIES.map(s=>`<details class="acc" id="s-${s.id}"><summary><b>${esc(s.title)}</b><small>${s.eps.length} episodi · ${esc(s.credit.split(".")[0])}</small></summary><div class="inner">
+      <div class="serie-head"><div class="ph"><img src="https://i.ytimg.com/vi/${s.eps[0][2]}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ph-note">Copertina da creare (qui un fotogramma)</span></div><div class="txt"><p>${esc(s.lead)}</p><p style="color:var(--muted)">${esc(s.credit)}</p></div></div>
+      <div class="eps">${s.eps.map((e,i)=>`<article class="ep"><a href="${YT(e[2])}" target="_blank" rel="noopener" aria-label="Guarda ${esc(e[0])} su YouTube"><div class="ph"><img src="https://i.ytimg.com/vi/${e[2]}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play" aria-hidden="true">▶</span></div></a><h4>${esc(e[0])}</h4><p>${esc(e[1])}</p>${e[3]?'<p class="soon">Sul sito attuale, non nel documento: da confermare</p>':""}</article>`).join("")}</div>
+      <div class="btns">${ext(YT(s.eps[0][2]),"Guarda gli episodi","btn btn-one")}</div></div></details>`).join("")}
+   </section>
+   <section class="sec" id="da-leggere"><h2>Da leggere</h2>
+    <div class="txt"><p>La piccola guida in cinque lingue è <a class="lnk" href="${go("famiglie","guida")}">qui sopra</a>. Consigli di lettura: <span class="soon">pagina in arrivo, in continuo aggiornamento.</span></p></div>
+   </section>
+  </div>${contact(false)}`;
+}
+
+/* ---------- Progetti speciali ---------- */
+function vSpeciali(){
+  return `${top([["Education","#education"],["Progetti speciali"]],"Per una <i>Fantastica</i> Galleria Borghese","Il progetto educativo pluriennale rivolto al mondo della scuola e non solo, ispirato alla “Fantastica” di Gianni Rodari.","fantastica")}
+  <div class="wrap">${toc([[go("progetti-speciali","progetto"),"Il progetto"],[go("progetti-speciali","scuola-f"),"La scuola"],[go("progetti-speciali","materiali-f"),"I materiali"],[go("progetti-speciali","oltre"),"Oltre la scuola"]])}
+   <section class="sec" id="progetto"><h2>Il progetto</h2>
+    <div class="cols"><div class="txt">
+     <p><i>Per una Fantastica Galleria Borghese</i> è un progetto di educazione attiva al patrimonio, a lungo termine, con la determinante collaborazione di Luisa Mattia, autrice di libri e di prodotti multimediali per bambini e ragazzi.</p>
+     <p>Il progetto nasce dalla volontà di aderire a un dovere istituzionale e costituzionale, dalla necessità di relazionarsi con la propria tradizione, quella di Paola Della Pergola e del museo aperto, e dall'intenzione di costruire un filo rosso per ogni progetto educativo della Galleria.</p>
+     <p>La collezione diventa un “cassetto delle storie”: l'occhio “nudo” dell'infanzia esplora liberamente le opere e le mette in relazione tra loro, grazie alla pratica dell'affabulazione. Le sale diventano atelier di narrazione.</p>
+     <p class="soon">Chi è Luisa Mattia: biografia in arrivo.</p></div>
+     <div style="display:grid;gap:12px;align-content:start"><div style="aspect-ratio:16/9">${ph("fantastica")}</div><div>${ext(L.promo,"Guarda il video di presentazione","btn btn-one")}</div></div></div>
+    <div style="margin-top:18px">${FANT.map(f=>`<details class="acc"><summary><b>${f[0]}</b></summary><div class="inner txt">${f[1].map(t=>`<p>${t}</p>`).join("")}</div></details>`).join("")}</div>
+   </section>
+   <section class="sec" id="scuola-f"><h2>La scuola: la sperimentazione</h2>
+    <div class="txt"><p>Imparare giocando è la linea che guida la fase sperimentale, in cui un gruppo di docenti della scuola primaria partecipa a un percorso di formazione sul campo: di sala in sala, liberi di guardare, commentare e condividere, fino a scrivere testi narrativi ispirati alle opere e a proporre esperienze didattiche con i propri alunni.</p>
+     <ol><li>Fase 0: sperimentazione e prima visita “fantastica” dei docenti con i loro allievi.</li><li>Fase 1: definizione del percorso e progettazione di strumenti cartacei e audiovisivi.</li><li>Fase 2: produzione di una prima serie di materiali audiovisivi.</li></ol></div>
+   </section>
+   <section class="sec" id="materiali-f"><h2>I materiali</h2>
+    <div class="cols"><div class="txt">${files(ASSETS["Progetti speciali"])}</div>
+     <div class="txt"><p>Il principio di base è l'apprendimento partecipato: valorizzare il patrimonio della Collezione Borghese, coinvolgere attivamente la scuola, elaborare un metodo interattivo per la pratica didattica. Il Manuale 1, in fase di impaginazione, raccoglie i fondamenti pedagogici del progetto.</p></div></div>
+   </section>
+   <section class="sec" id="oltre"><h2>Oltre la scuola</h2>
+    <div class="txt"><p>Il progetto ha già dato alcuni frutti: la piccola guida con mappa per bambini e famiglie, in cinque lingue (<a class="lnk" href="${go("famiglie","guida")}">vedi Famiglie</a>). Sono in progettazione avanzata un podcast per bambini sulle storie della Galleria, una guida per bambini in libreria e un programma televisivo.</p></div>
+   </section>
+  </div>${contact(false)}`;
+}
+
+/* ---------- Formazione e tirocini (una pagina, due box) ---------- */
+function vFormazione(){
+  const b=[["Docenti","La formazione per i docenti della scuola. In Scuola compare solo una sintesi."],["Operatori didattici e guide turistiche","La formazione per gli operatori didattici e per le guide turistiche che lavorano nel Museo."],["Personale del Museo","La formazione permanente per il personale del Museo."],["Educazione permanente","I progetti educativi per una formazione continua, per ogni tipo di pubblico."]];
+  return `${top([["Education","#education"],["Formazione e tirocini"]],"Formazione e tirocini","Per docenti, operatori, personale del Museo, studenti universitari e ogni tipo di pubblico.","formazione-operatrice-gruppo")}
+  <div class="wrap">${toc([[go("formazione","formazione"),"Formazione / Educazione permanente"],[go("formazione","tirocini"),"Tirocini e orientamento"]])}
+   <section class="sec" id="formazione"><h2>Formazione / Educazione permanente</h2>
+    <div class="cols">${b.map(x=>`<div class="txt"><h3>${x[0]}</h3><p>${x[1]}</p><p class="soon">Contenuti in arrivo dal Servizio Educativo.</p></div>`).join("")}</div>
+   </section>
+   <section class="sec" id="tirocini"><h2>Tirocini e orientamento</h2>
+    <div class="txt"><h3>Il tirocinio alla Galleria Borghese</h3><p class="soon">Testo in arrivo dal Servizio Educativo.</p></div>
+   </section>
+  </div>${contact(false)}`;
+}
+
+/* ---------- Materiali utili ---------- */
+function vMateriali(){
+  return `${top([["Education","#education"],["Materiali utili"]],"Materiali utili","Tutti i materiali in un unico elenco, per pubblico.","villa")}
+  <div class="wrap">${Object.entries(ASSETS).map(([k,v])=>`<section class="sec"><h2>${k}</h2>${files(v)}</section>`).join("")}</div>${contact(false)}`;
+}
+
+/* ---------- Router: #pagina oppure #pagina/ancora ---------- */
+const app=document.getElementById("app");
+const VIEWS={education:vEducation,scuola:vScuola,famiglie:vFamiglie,"progetti-speciali":vSpeciali,formazione:vFormazione,materiali:vMateriali};
+let cur="";
+function render(){
+  const [page,anchor]=(location.hash||"#education").slice(1).split("/");
+  const v=VIEWS[page]||vEducation;
+  if(page!==cur){app.innerHTML=v();cur=page;document.title=(document.querySelector(".ptitle h1")||{}).textContent+" · Galleria Borghese";}
+  if(anchor){const t=document.getElementById(anchor);if(t){if(t.tagName==="DETAILS")t.open=true;t.scrollIntoView({block:"start"});}}
+  else window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",render);
+app.addEventListener("click",ev=>{const pz=ev.target.closest(".pause");if(pz){const p=pz.getAttribute("aria-label").includes("pausa");pz.setAttribute("aria-label",p?"Riproduci il video":"Metti in pausa il video");pz.textContent=p?"▶":"❚❚"}});
+const lb=document.createElement("div");lb.className="lb";lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");lb.setAttribute("aria-label","Foto");
+lb.innerHTML='<img alt=""><button class="pv" aria-label="Foto precedente">‹</button><button class="nx" aria-label="Foto successiva">›</button><button class="x" aria-label="Chiudi">✕</button><div class="ct"></div>';
+document.body.appendChild(lb);let LB=[],LI=0,LF=null;
+const lbShow=()=>{lb.querySelector("img").src="img/g/"+LB[LI]+".jpg";lb.querySelector(".ct").textContent=(LI+1)+" / "+LB.length};
+const lbClose=()=>{lb.classList.remove("on");if(LF)LF.focus()};
+app.addEventListener("click",ev=>{const b=ev.target.closest("[data-lb]");if(!b)return;LB=b.dataset.lb.split(",");LI=+b.dataset.i;LF=b;lbShow();lb.classList.add("on");lb.querySelector(".x").focus()});
+lb.addEventListener("click",ev=>{if(ev.target.closest(".pv")){LI=(LI-1+LB.length)%LB.length;lbShow()}else if(ev.target.closest(".nx")){LI=(LI+1)%LB.length;lbShow()}else if(ev.target.closest(".x")||ev.target===lb)lbClose()});
+document.addEventListener("keydown",ev=>{if(!lb.classList.contains("on"))return;if(ev.key==="Escape")lbClose();if(ev.key==="ArrowLeft"){LI=(LI-1+LB.length)%LB.length;lbShow()}if(ev.key==="ArrowRight"){LI=(LI+1)%LB.length;lbShow()}});
+const bg=document.querySelector(".burger"),mn=document.getElementById("mnav");
+bg.addEventListener("click",()=>{const o=bg.getAttribute("aria-expanded")!=="true";bg.setAttribute("aria-expanded",o);bg.setAttribute("aria-label",o?"Chiudi il menu":"Apri il menu");mn.classList.toggle("open",o)});
+render();
+})();
+</script>
