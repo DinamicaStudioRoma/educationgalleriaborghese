@@ -1,0 +1,1 @@
+{"rewrites":[{"source":"/img/g/:f","destination":"/:f"},{"source":"/img/:f","destination":"/:f"}]}
